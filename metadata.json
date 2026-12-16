@@ -1,0 +1,8 @@
+{
+  "name": "lofi zonz",
+  "description": "A crisp daylight minimalist DAW studio for composing full-length royalty-free ambient soundtracks, lo-fi study beats, and auditioning reference playlists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

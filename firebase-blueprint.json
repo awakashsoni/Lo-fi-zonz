@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private listener profile document stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "SavedPlaylist": {
+      "title": "SavedPlaylist",
+      "description": "Saved Spotify, Apple Music, or YT Music playlist bookmark.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Bookmark ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Streaming provider.",
+          "enum": ["spotify", "apple_music", "youtube_music"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Playlist title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "originalUrl": {
+          "type": "string",
+          "description": "Original public URL.",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "embedUrl": {
+          "type": "string",
+          "description": "Parsed official embed URL.",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when saved."
+        }
+      },
+      "required": ["id", "ownerUid", "provider", "title", "originalUrl", "embedUrl", "createdAt"]
+    },
+    "LikedTrack": {
+      "title": "LikedTrack",
+      "description": "Online track saved in the user's Liked Songs.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Online track ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Track title.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "genre": {
+          "type": "string",
+          "description": "Track genre.",
+          "maxLength": 60
+        },
+        "artworkUrl": {
+          "type": "string",
+          "description": "Album cover URL.",
+          "maxLength": 600
+        },
+        "streamUrl": {
+          "type": "string",
+          "description": "Audio stream endpoint path.",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Duration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when liked."
+        }
+      },
+      "required": ["id", "ownerUid", "title", "artist", "genre", "artworkUrl", "streamUrl", "durationSec", "createdAt"]
+    },
+    "CustomPlaylist": {
+      "title": "CustomPlaylist",
+      "description": "User-created lofi_zone playlist.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Playlist ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Playlist name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional playlist description.",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated."
+        }
+      },
+      "required": ["id", "ownerUid", "name", "createdAt", "updatedAt"]
+    },
+    "PlaylistTrack": {
+      "title": "PlaylistTrack",
+      "description": "Online track saved inside a custom lofi_zone playlist.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Track ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playlistId": {
+          "type": "string",
+          "description": "Parent custom playlist ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Track title.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "genre": {
+          "type": "string",
+          "description": "Track genre.",
+          "maxLength": 60
+        },
+        "artworkUrl": {
+          "type": "string",
+          "description": "Cover artwork URL.",
+          "maxLength": 600
+        },
+        "streamUrl": {
+          "type": "string",
+          "description": "Audio stream endpoint path.",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Duration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when added."
+        }
+      },
+      "required": ["id", "ownerUid", "playlistId", "title", "artist", "genre", "artworkUrl", "streamUrl", "durationSec", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private listener profile."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/SavedPlaylist" },
+      "description": "Saved Spotify, Apple Music, and YT Music playlists."
+    },
+    "/users/{userId}/likedTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/LikedTrack" },
+      "description": "Online tracks saved in the user's Liked Songs."
+    },
+    "/users/{userId}/customPlaylists/{playlistId}": {
+      "schema": { "$ref": "#/entities/CustomPlaylist" },
+      "description": "Custom playlists created by the user."
+    },
+    "/users/{userId}/customPlaylists/{playlistId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/PlaylistTrack" },
+      "description": "Tracks added to a user's custom playlist."
+    }
+  }
+}
